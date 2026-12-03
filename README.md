@@ -2,6 +2,17 @@
 
 여덟 캐릭터로 로컬 봇 경기와 온라인 대전을 즐기는 실시간 아레나 게임. 모드별 승리 조건, 맵 구성과 서버 판정 방식을 담았다.
 
+![ssafari 대표 이미지](frontend/website/assets/key-art.jpg)
+
+## 프로젝트 자료
+
+- [대표 이미지](frontend/website/assets/key-art.jpg)
+- [캐릭터 원화와 3D 모델](art-source/characters)
+- [환경 콘셉트 아트](art-source/concepts)
+- [배경음악 22곡](game/Assets/Resources/Music)
+- [웹 키 아트 영상](frontend/website/assets/key-art-motion.webm)
+- [게임 시연 순서](docs/demo-scenario.md)
+
 ## 문서
 
 - [게임 개요와 핵심 경험](docs/design/game-overview.md)
