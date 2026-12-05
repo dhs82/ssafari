@@ -1,26 +1,116 @@
-# ssafari
+<a id="top"></a>
 
-여덟 캐릭터로 로컬 봇 경기와 온라인 대전을 즐기는 실시간 아레나 게임. 모드별 승리 조건, 맵 구성과 서버 판정 방식을 담았다.
+<p align="center">
+  <img src="docs/assets/readme/project-cover.jpg" alt="ssafari 프로젝트 표지" width="100%">
+</p>
 
-![ssafari 대표 이미지](frontend/website/assets/key-art.jpg)
+<h1 align="center">8명의 캐릭터, 목표가 바뀌는 아레나</h1>
 
-## 프로젝트 자료
+<p align="center">캐릭터를 골라 로컬 봇 경기나 공식 온라인 방에 참가합니다.<br>같은 맵에서도 젬을 지킬 때와 마지막까지 살아남아야 할 때의 선택이 달라집니다.</p>
 
-- [대표 이미지](frontend/website/assets/key-art.jpg)
-- [캐릭터 원화와 3D 모델](art-source/characters)
-- [환경 콘셉트 아트](art-source/concepts)
-- [배경음악 22곡](game/Assets/Resources/Music)
-- [웹 키 아트 영상](frontend/website/assets/key-art-motion.webm)
-- [게임 시연 순서](docs/demo-scenario.md)
+<p align="center">
+  <a href="#tech-stack">기술 스택</a> &nbsp;·&nbsp;
+  <a href="#features">플레이와 모드</a> &nbsp;·&nbsp;
+  <a href="#gallery">게임 아트</a> &nbsp;·&nbsp;
+  <a href="#architecture">서버 구조</a> &nbsp;·&nbsp;
+  <a href="#documentation">시연·자료</a>
+</p>
 
-## 문서
+---
 
-- [게임 개요와 핵심 경험](docs/design/game-overview.md)
-- [게임 모드와 승패 규칙](docs/design/game-modes.md)
-- [맵 콘텐츠](docs/design/map.md)
-- [ssafari 요구사항 명세서](docs/spec/requirements.md)
-- [성능과 화면 부드러움](docs/systems/performance.md)
+<a id="tech-stack"></a>
 
-## 발췌 기준
+## 01. 게임을 구성하는 기술
+
+<p><strong>클라이언트 · 경기</strong><br>
+  <img alt="Unity" src="https://img.shields.io/badge/Unity-3E4248?style=flat-square&amp;logo=unity&amp;logoColor=white">
+  <img alt="WebGL" src="https://img.shields.io/badge/WebGL-8C2634?style=flat-square&amp;logo=webgl&amp;logoColor=white">
+  <img alt="Windows" src="https://img.shields.io/badge/Windows-276491?style=flat-square">
+  <img alt="Linux 전용 서버" src="https://img.shields.io/badge/Linux%20%EC%A0%84%EC%9A%A9%20%EC%84%9C%EB%B2%84-50545B?style=flat-square&amp;logo=linux&amp;logoColor=white">
+</p>
+
+<p><strong>방 관리 · 계정</strong><br>
+  <img alt="Python" src="https://img.shields.io/badge/Python-386085?style=flat-square&amp;logo=python&amp;logoColor=white">
+  <img alt="WebSocket" src="https://img.shields.io/badge/WebSocket-70558B?style=flat-square">
+  <img alt="Java 17" src="https://img.shields.io/badge/Java%2017-456078?style=flat-square">
+  <img alt="Spring Boot" src="https://img.shields.io/badge/Spring%20Boot-477936?style=flat-square&amp;logo=springboot&amp;logoColor=white">
+  <img alt="MySQL" src="https://img.shields.io/badge/MySQL-356987?style=flat-square&amp;logo=mysql&amp;logoColor=white">
+</p>
+
+게임 클라이언트와 경기 서버의 구성은 [요구사항 명세서](docs/spec/requirements.md)에 정리돼 있습니다. 이 저장소에서는 게임 규칙과 시각·음향 자료를 볼 수 있습니다.
+
+<a id="features"></a>
+
+## 02. 한 경기의 흐름과 승리 조건
+
+<table>
+  <tr><th width="33%">로비</th><th width="33%">경기</th><th width="33%">결과</th></tr>
+  <tr><td valign="top">캐릭터와 스킬을 고른 뒤 방을 만들거나 참가합니다. 방에서는 팀과 준비 상태를 확인합니다.</td><td valign="top">이동·조준·기본 공격에 고유 스킬과 공용 질주를 조합해 모드 목표를 수행합니다.</td><td valign="top">승패와 보상을 확인하고 대기방으로 돌아갑니다. 리플레이와 랭킹은 로그인 계정에서 확인합니다.</td></tr>
+</table>
+
+| 모드 | 판도를 바꾸는 규칙 |
+| --- | --- |
+| 젬 그랩 | 10개 이상을 모아 상대보다 앞선 채 15초를 유지합니다. 젬을 든 캐릭터가 쓰러지면 젬을 떨어뜨립니다. |
+| 솔로·듀오 쇼다운 | 마지막 개인 또는 팀이 승리합니다. 듀오는 동료가 살아 있으면 다시 합류할 수 있습니다. |
+| 브롤 볼 | 먼저 두 골을 넣거나 제한 시간까지 더 많은 골을 넣은 팀이 이깁니다. |
+| 제한시간 | 직접 처치로 얻은 팀 점수를 겨루고, 동점이면 20초 연장전을 진행합니다. |
+
+[전체 모드의 승리·부활 규칙](docs/design/game-modes.md) · [모드별 기본 맵과 기믹](docs/design/map.md)
+
+<a id="gallery"></a>
+
+## 03. 원화에서 경기 화면까지
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><strong>연금술사 콘셉트 원화</strong><br><a href="art-source/characters/alchemist/concepts/alchemist-approved.png"><img src="art-source/characters/alchemist/concepts/alchemist-approved.png" alt="비약 병을 든 사막여우 캐릭터의 앞·옆·뒷모습 원화" width="100%"></a><br>실루엣, 의상, 소품을 여러 각도에서 정리한 원화입니다.</td>
+    <td width="50%" valign="top"><strong>3D 모델 검토</strong><br><a href="art-source/characters/alchemist/review/alchemist-front-three-quarter.png"><img src="art-source/characters/alchemist/review/alchemist-front-three-quarter.png" alt="회색 배경에서 비약 병을 든 사막여우 3D 모델" width="100%"></a><br>같은 캐릭터를 비스듬한 앞면에서 본 모델 검토 이미지입니다.</td>
+  </tr>
+</table>
+
+### 맵 레퍼런스
+
+경기장 외곽과 장애물 배치를 검토할 때 사용한 이미지입니다. 벽·수풀·물·텔레포터의 동작은 맵 문서에서 이어서 살펴볼 수 있습니다.
+
+<a href="art-source/concepts/map-skin-refinement/current-map-reference.png"><img src="art-source/concepts/map-skin-refinement/current-map-reference.png" alt="게임 HUD와 초록색 경기장, 회색 장애물이 보이는 맵 레퍼런스" width="100%"></a>
+
+<a id="architecture"></a>
+
+## 04. 온라인 경기를 판정하는 구조
+
+```mermaid
+flowchart LR
+    B["WebGL 클라이언트"] -->|"WSS"| R["WebSocket ↔ UDP 브리지"]
+    R --> S["Unity 전용 경기 서버"]
+    W["Windows 클라이언트"] -->|"UDP"| S
+    M["Python 방 관리자"] -->|"경기 서버 생성"| S
+    U["클라이언트"] --> A["Spring Boot 계정 API"]
+    A --> D[("MySQL")]
+```
+
+공식 경기의 적중·피해·충돌·승패는 전용 서버가 확정합니다. 서버는 60 FPS를 목표로 초당 20회 스냅샷을 전송하고, 클라이언트는 수신 간격에 맞춰 움직임을 보간합니다. [성능과 화면 보간 설계](docs/systems/performance.md)
+
+<a id="documentation"></a>
+
+## 05. 시연과 제작 자료
+
+| 자료 | 살펴볼 내용 |
+| --- | --- |
+| [게임 시연 순서](docs/demo-scenario.md) | 방 생성부터 대전·보상·리플레이까지 따라가는 발표 동선 |
+| [게임 개요와 조작](docs/design/game-overview.md) | 캐릭터, 고유 스킬, 기본 공격과 질주 |
+| [캐릭터 제작 자료](art-source/characters) | 원화·텍스처·3D 모델과 검토 이미지 |
+| [환경 콘셉트 아트](art-source/concepts) | 아레나 지형과 장애물의 시각 설계 |
+| [대표 이미지](frontend/website/assets/key-art.jpg) | 게임 키 아트 원본 |
+| [움직이는 키 아트](frontend/website/assets/key-art-motion.webm) | 웹 소개 화면에 사용한 영상 |
+| [배경음악 22곡](game/Assets/Resources/Music) | 로비와 경기에 쓰는 트랙과 짧은 효과 음악 |
+
+<details>
+<summary>원본 문서와 발췌 기준</summary>
 
 GitLab 기본 브랜치 `master`의 문서에서 관련 절을 발췌하고 일부 문장을 정리했다. 문서에 적힌 제안, 측정 결과와 적용 범위는 원문 작성 시점을 기준으로 한다. [원본 문서 디렉터리](https://lab.ssafy.com/s15-webmobile2-sub1/S15P11B207/-/tree/6716e27e2036618907407ded879e5795b425d4db/docs)
+
+</details>
+
+---
+
+<p align="center"><strong>ssafari</strong> &nbsp;·&nbsp; <a href="#top">맨 위로 돌아가기 ↑</a></p>
