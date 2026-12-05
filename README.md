@@ -11,8 +11,8 @@
 <p align="center">
   <a href="#tech-stack">기술 스택</a> &nbsp;·&nbsp;
   <a href="#features">플레이와 모드</a> &nbsp;·&nbsp;
-  <a href="#gallery">게임 아트</a> &nbsp;·&nbsp;
-  <a href="#architecture">서버 구조</a> &nbsp;·&nbsp;
+  <a href="#screenshots">실행 화면</a> &nbsp;·&nbsp;
+  <a href="#architecture">기술 아키텍처</a> &nbsp;·&nbsp;
   <a href="#documentation">시연·자료</a>
 </p>
 
@@ -57,9 +57,27 @@
 
 [전체 모드의 승리·부활 규칙](docs/design/game-modes.md) · [모드별 기본 맵과 기믹](docs/design/map.md)
 
+<a id="screenshots"></a>
+
+## 03. 실행 화면
+
+공식 WebGL 빌드의 제한시간 모드입니다. 로비에서 캐릭터를 선택하고 대기방에서 팀을 정한 뒤, 경기장에 들어가면 점수와 남은 시간이 상단에 표시됩니다.
+
+### 제한시간 경기
+
+<a href="docs/assets/readme/demo-match.jpg"><img src="docs/assets/readme/demo-match.jpg" alt="섬 경기장에서 두 팀이 겨루는 WebGL 경기 화면. 상단에는 점수와 남은 시간, 하단에는 체력과 스킬이 표시된다" width="100%"></a>
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><strong>캐릭터 선택</strong><br><a href="docs/assets/readme/demo-lobby.jpg"><img src="docs/assets/readme/demo-lobby.jpg" alt="명사수 캐릭터와 공식 방 목록, 빠른 입장 버튼이 있는 WebGL 로비" width="100%"></a></td>
+    <td width="50%" valign="top"><strong>팀 편성</strong><br><a href="docs/assets/readme/demo-room.jpg"><img src="docs/assets/readme/demo-room.jpg" alt="제한시간 모드의 6인 대기방에서 캐릭터와 양 팀의 준비 상태를 확인하는 화면" width="100%"></a></td>
+  </tr>
+</table>
+
 <a id="gallery"></a>
 
-## 03. 원화에서 경기 화면까지
+<details>
+<summary>캐릭터 원화·모델과 맵 레퍼런스 보기</summary>
 
 <table>
   <tr>
@@ -74,9 +92,16 @@
 
 <a href="art-source/concepts/map-skin-refinement/current-map-reference.png"><img src="art-source/concepts/map-skin-refinement/current-map-reference.png" alt="게임 HUD와 초록색 경기장, 회색 장애물이 보이는 맵 레퍼런스" width="100%"></a>
 
+</details>
+
 <a id="architecture"></a>
 
-## 04. 온라인 경기를 판정하는 구조
+## 04. 기술 아키텍처
+
+<a href="docs/assets/readme/architecture.png"><img src="docs/assets/readme/architecture.png" alt="WebGL의 Python 브리지 경로와 Windows의 직접 UDP 경로가 Unity 경기 서버로 연결되고, 계정은 Spring Boot와 MySQL에서 관리하는 아키텍처" width="100%"></a>
+
+<details>
+<summary>요청 흐름을 Mermaid로 보기</summary>
 
 ```mermaid
 flowchart LR
@@ -87,6 +112,10 @@ flowchart LR
     U["클라이언트"] --> A["Spring Boot 계정 API"]
     A --> D[("MySQL")]
 ```
+
+도식에 사용한 아이콘 · [Devicon](https://github.com/devicons/devicon/tree/v2.17.0) · [Simple Icons](https://github.com/simple-icons/simple-icons/tree/13.21.0)
+
+</details>
 
 공식 경기의 적중·피해·충돌·승패는 전용 서버가 확정합니다. 서버는 60 FPS를 목표로 초당 20회 스냅샷을 전송하고, 클라이언트는 수신 간격에 맞춰 움직임을 보간합니다. [성능과 화면 보간 설계](docs/systems/performance.md)
 
